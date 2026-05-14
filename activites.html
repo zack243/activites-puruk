@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nos Activités — PURUK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --navy:       #0B2545;
+      --blue:       #1B5BA8;
+      --blue-lt:    #2E77C8;
+      --gold:       #C4922A;
+      --white:      #FFFFFF;
+      --gray-100:   #EEF1F6;
+      --gray-200:   #E2E8F0;
+      --gray-300:   #C8D0DF;
+      --text-body:  #3D4F68;
+      --text-light: #7A8FA8;
+      --radius:     4px;
+    }
+
+    /* ─── RESET ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--navy);
+      background: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAVBAR ─────────────────────────────────────────── */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      background: transparent;
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+    #nav.solid {
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 1px 0 rgba(11,37,69,0.07), 0 4px 24px rgba(11,37,69,0.06);
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .nav-logo span {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.06em;
+    }
+    #nav.solid .nav-logo span { color: var(--navy); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-menu {
+      display: flex;
+      gap: 28px;
+    }
+    .nav-menu a {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      transition: color 0.25s;
+      position: relative;
+    }
+    .nav-menu a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--gold);
+      transition: width 0.25s;
+    }
+    .nav-menu a:hover { color: #fff; }
+    .nav-menu a:hover::after { width: 100%; }
+    #nav.solid .nav-menu a { color: var(--text-body); }
+    #nav.solid .nav-menu a:hover { color: var(--navy); }
+
+    /* ─── HERO ───────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      width: 100%;
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3a5f 50%, var(--blue) 100%);
+    }
+
+    .h-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(
+          to bottom,
+          rgba(6,14,28,0.2) 0%,
+          rgba(6,14,28,0.5) 100%
+        );
+    }
+
+    .h-topbar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      z-index: 3;
+      background: linear-gradient(to right, var(--navy), var(--blue), var(--gold));
+    }
+
+    .h-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 140px 48px 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .h-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .h-eyebrow-line {
+      width: 32px;
+      height: 1.5px;
+      background: var(--gold);
+      opacity: 0.8;
+    }
+    .h-eyebrow-text {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .h-h1 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: clamp(2.4rem, 4.5vw, 4rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      max-width: 720px;
+      margin-bottom: 20px;
+    }
+    .h-h1 em {
+      font-style: italic;
+      color: rgba(255,255,255,0.72);
+      font-weight: 400;
+    }
+
+    .h-desc {
+      font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.68);
+      max-width: 600px;
+    }
+
+    /* ─── STATS BAR ──────────────────────────────────────── */
+    .stats-bar {
+      background: var(--navy);
+      padding: 40px 48px;
+    }
+    .stats-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-number {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* ─── MAIN CONTENT ───────────────────────────────────── */
+    #main {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 80px 48px;
+    }
+
+    /* ─── SECTION HEADER ───────────────────────────────── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .section-header h2 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--gray-300);
+    }
+    .section-more {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section-more:hover { color: var(--navy); }
+    .section-more svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* ─── PROJECT CARDS ──────────────────────────────────── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      margin-bottom: 80px;
+    }
+    .project-card {
+      position: relative;
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(11,37,69,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 50px rgba(11,37,69,0.15);
+    }
+    .project-image {
+      width: 100%;
+      height: 240px;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--navy) 100%);
+      position: relative;
+    }
+    .project-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5" x="0" y="0" width="100" height="100"/></svg>');
+      opacity: 0.3;
+    }
+    .project-status {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .project-status.en-cours {
+      background: rgba(34,197,94,0.9);
+      color: #fff;
+    }
+    .project-status.termine {
+      background: var(--navy);
+      color: #fff;
+    }
+    .project-content {
+      padding: 28px;
+    }
+    .project-title {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .project-desc {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--text-body);
+      margin-bottom: 20px;
+    }
+    .project-meta {
+      display: flex;
+      gap: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--gray-200);
+    }
+    .project-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--text-light);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .project-meta-item svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.8;
+    }
+
+    /* ─── ALTERNATING SECTIONS ─────────────────────────── */
+    .alt-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin-bottom: 80px;
+    }
+    .alt-section.reverse {
+      direction: rtl;
+    }
+    .alt-section.reverse > * {
+      direction: ltr;
+    }
+    .alt-image {
+      background: linear-gradient(135deg, var(--gray-100) 0%, var(--gray-200) 100%);
+      border-radius: 12px;
+      height: 380px;
+      position: relative;
+      overflow: hidden;
+    }
+    .alt-image::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(45deg, transparent 48%, rgba(196,146,42,0.1) 50%, transparent 52%);
+    }
+    .alt-content h3 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+    .alt-content p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--text-body);
+      margin-bottom: 24px;
+    }
+    .alt-list {
+      list-style: none;
+    }
+    .alt-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: var(--text-body);
+    }
+    .alt-list li svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ─── TIMELINE ───────────────────────────────────────── */
+    .timeline-section {
+      background: var(--gray-100);
+      border-radius: 12px;
+      padding: 48px;
+      margin-bottom: 80px;
+    }
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--gold), var(--blue));
+    }
+    .timeline-item {
+      position: relative;
+      padding-bottom: 32px;
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-dot {
+      position: absolute;
+      left: -32px;
+      top: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 3px solid var(--white);
+      box-shadow: 0 0 0 2px var(--gold);
+    }
+    .timeline-date {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .timeline-title {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .timeline-desc {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: var(--text-body);
+    }
+
+    /* ─── TESTIMONIALS ───────────────────────────────────── */
+    .testimonials {
+      margin-bottom: 80px;
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 32px;
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '"';
+      font-family: 'Libre Baskerville', serif;
+      font-size: 4rem;
+      color: var(--gold);
+      opacity: 0.3;
+      position: absolute;
+      top: 8px;
+      right: 20px;
+      line-height: 1;
+    }
+    .testimonial-text {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--text-body);
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .testimonial-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--navy) 100%);
+    }
+    .testimonial-info h4 {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .testimonial-info p {
+      font-size: 0.72rem;
+      color: var(--text-light);
+    }
+
+    /* ─── ZONES MAP ──────────────────────────────────────── */
+    .zones-section {
+      margin-bottom: 80px;
+    }
+    .zones-map {
+      background: linear-gradient(135deg, var(--gray-100) 0%, var(--gray-200) 100%);
+      border-radius: 12px;
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .zones-map::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect fill="none" stroke="rgba(11,37,69,0.05)" stroke-width="1" x="0" y="0" width="200" height="200"/></svg>');
+      background-size: 40px 40px;
+    }
+    .zone-marker {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: var(--white);
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(11,37,69,0.15);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .zone-marker::before {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .zones-legend {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 24px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-body);
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .legend-dot.active { background: var(--gold); }
+    .legend-dot.planned { background: var(--blue); }
+    .legend-dot.completed { background: #16a34a; }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    #footer {
+      background: var(--navy);
+      padding: 40px 48px;
+    }
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-left {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .footer-logo {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.75);
+      letter-spacing: 0.06em;
+    }
+    .footer-copy {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.28);
+      letter-spacing: 0.06em;
+      line-height: 1.6;
+      max-width: 380px;
+    }
+    .footer-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 14px;
+    }
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+    }
+    .footer-soc {
+      width: 32px; height: 32px;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.38);
+      text-decoration: none;
+      transition: border-color 0.25s, color 0.25s, background 0.25s;
+    }
+    .footer-soc:hover {
+      border-color: rgba(255,255,255,0.5);
+      color: rgba(255,255,255,0.9);
+      background: rgba(255,255,255,0.06);
+    }
+    .footer-soc svg {
+      width: 12px; height: 12px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .footer-legal {
+      display: flex;
+      gap: 20px;
+    }
+    .footer-legal a {
+      font-size: 0.64rem;
+      color: rgba(255,255,255,0.22);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: color 0.25s;
+    }
+    .footer-legal a:hover { color: rgba(255,255,255,0.65); }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .nav-inner { padding: 0 24px; }
+      .nav-menu { display: none; }
+      .h-content { padding: 100px 24px 60px; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      #main { padding: 48px 24px; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .alt-section { grid-template-columns: 1fr; gap: 32px; }
+      .alt-section.reverse { direction: ltr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .timeline-section { padding: 32px; }
+      #footer { padding: 36px 24px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-right { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════════════════ -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span>PURUK</span>
+    </a>
+    <div class="nav-right">
+      <div class="nav-menu">
+        <a href="index.html">Accueil</a>
+        <a href="appels-offres.html">Appels d'offres</a>
+        <a href="actualites.html">Actualités</a>
+        <a href="publications.html">Publications</a>
+        <a href="mediatheque.html">Médiathèque</a>
+        <a href="partenaires.html">Partenaires</a>
+      </div>
+      <button class="filter-btn" style="padding:10px 20px;border:1.5px solid rgba(255,255,255,0.55);border-radius:4px;background:transparent;color:#fff;font-family:'DM Sans',sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;">
+        Activités
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="h-topbar"></div>
+  <div class="h-overlay"></div>
+  <div class="h-content">
+    <div class="h-eyebrow">
+      <span class="h-eyebrow-line"></span>
+      <span class="h-eyebrow-text">Nos actions sur le terrain</span>
+    </div>
+    <h1 class="h-h1">Des projets concrets pour <em>protéger Kananga</em></h1>
+    <p class="h-desc">
+      Découvrez nos interventions majeures en cours et réalisées : stabilisation des berges, construction de drainages, reboisement et formation des communautés.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     STATS BAR
+════════════════════════════════════════════════════════════ -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-number">12</div>
+      <div class="stat-label">Projets en cours</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">8</div>
+      <div class="stat-label">Quartiers concernés</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">3.2km</div>
+      <div class="stat-label">Berges stabilisées</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">15K+</div>
+      <div class="stat-label">Bénéficiaires directs</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MAIN CONTENT
+════════════════════════════════════════════════════════════ -->
+<main id="main">
+
+  <!-- Projects Section -->
+  <div class="section-header">
+    <h2>Projets en cours</h2>
+    <div class="section-line"></div>
+    <a href="#" class="section-more">
+      Voir tous les projets
+      <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+  <div class="projects-grid">
+    <article class="project-card">
+      <div class="project-image">
+        <span class="project-status en-cours">En cours</span>
+      </div>
+      <div class="project-content">
+        <h3 class="project-title">Stabilisation des berges du ruisseau Nkanse</h3>
+        <p class="project-desc">Construction d'un ouvrage de protection en enrochement sur 800m de berges pour sécuriser les habitations du quartier Katoyi.</p>
+        <div class="project-meta">
+          <div class="project-meta-item">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Katoyi, Kananga
+          </div>
+          <div class="project-meta-item">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Fin: Juin 2025
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="project-card">
+      <div class="project-image" style="background:linear-gradient(135deg, #1a5a6e 0%, #0d3d4d 100%);">
+        <span class="project-status en-cours">En cours</span>
+      </div>
+      <div class="project-content">
+        <h3 class="project-title">Canalisation du ruisseau Kabamba</h3>
+        <p class="project-desc">Aménagement d'un canal maçonné de 450m avec regard de visite et système de dégrilleur pour réguler les crues.</p>
+        <div class="project-meta">
+          <div class="project-meta-item">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Nganza, Kananga
+          </div>
+          <div class="project-meta-item">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Fin: Août 2025
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="project-card">
+      <div class="project-image" style="background:linear-gradient(135deg, #2d5a3d 0%, #1a3d2a 100%);">
+        <span class="project-status en-cours">En cours</span>
+      </div>
+      <div class="project-content">
+        <h3 class="project-title">Reboisement des zones dégradées</h3>
+        <p class="project-desc">Plantation de 5 000 plants d'essences locales sur les talus et zones sensibles pour fixer les sols.</p>
+        <div class="project-meta">
+          <div class="project-meta-item">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Katoyi, Mikalayi
+          </div>
+          <div class="project-meta-item">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Fin: Mars 2025
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="project-card">
+      <div class="project-image" style="background:linear-gradient(135deg, #5a4a2d 0%, #3d2f1a 100%);">
+        <span class="project-status termine">Terminé</span>
+      </div>
+      <div class="project-content">
+        <h3 class="project-title">Évacuation des eaux Quartier Industriel</h3>
+        <p class="project-desc">Construction d'un réseau de caniveaux et regard bétonné pour prévenir les inondations dans la zone industrielle.</p>
+        <div class="project-meta">
+          <div class="project-meta-item">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Ind., Kananga
+          </div>
+          <div class="project-meta-item">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Terminé: Nov. 2024
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Alternating Sections -->
+  <div class="alt-section">
+    <div class="alt-image"></div>
+    <div class="alt-content">
+      <h3>Protection des infrastructures critiques</h3>
+      <p>Les érosions récurrentes menacent les routes, les écoles et les centres de santé. PURUK intervient prioritairement pour sécuriser ces infrastructures essentielles.</p>
+      <ul class="alt-list">
+        <li>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Renforcement de 3 ponts menacés
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Protection de 2 écoles en zone à risque
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Sécurisation des conduites d'eau potable
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alt-section reverse">
+    <div class="alt-image" style="background:linear-gradient(135deg, #e8e4dc 0%, #d4ccc0 100%);"></div>
+    <div class="alt-content">
+      <h3>Formation et sensibilisation des communautés</h3>
+      <p>La résilience passe par l'engagement des populations. Nous formons les habitants aux techniques de construction anti-érosion et aux gestes de prévention.</p>
+      <ul class="alt-list">
+        <li>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          24 sessions de formation organisées
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          480 personnes formées aux techniques de génie végétal
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          12 comités de veille érosion créés
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Timeline Section -->
+  <div class="timeline-section">
+    <div class="section-header">
+      <h2>Calendrier des réalisations</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Mars 2024</div>
+        <div class="timeline-title">Lancement du projet PURUK</div>
+        <div class="timeline-desc">Inauguration officielle et début des travaux de terrassement</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Juin 2024</div>
+        <div class="timeline-title">Premières stabilisations terminées</div>
+        <div class="timeline-desc">Achèvement des travaux sur 800m de berges au quartier Katoyi</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Septembre 2024</div>
+        <div class="timeline-title">Campagne de reboisement</div>
+        <div class="timeline-desc">Plantation intensive avec implication des écoles et communautés</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Janvier 2025</div>
+        <div class="timeline-title">Extension aux nouveaux sites</div>
+        <div class="timeline-desc">Démarrage des travaux à Nganza et dans le quartier Industriel</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Juin 2025</div>
+        <div class="timeline-title">Phase 1 complétée</div>
+        <div class="timeline-desc">Bilan intermédiaire et lancement des consultations pour la phase 2</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zones Section -->
+  <div class="zones-section">
+    <div class="section-header">
+      <h2>Zones d'intervention</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="zones-map">
+      <div class="zone-marker" style="top:30%;left:25%;">Katoyi</div>
+      <div class="zone-marker" style="top:45%;left:60%;">Nganza</div>
+      <div class="zone-marker" style="top:60%;left:35%;">Mikalayi</div>
+      <div class="zone-marker" style="top:40%;left:80%;">Quartier Ind.</div>
+      <div style="text-align:center;color:var(--text-light);">
+        <svg viewBox="0 0 24 24" style="width:48px;height:48px;stroke:var(--blue);fill:none;stroke-width:1.5;margin-bottom:16px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <p>Carte interactive des zones d'intervention à Kananga</p>
+      </div>
+    </div>
+    <div class="zones-legend">
+      <div class="legend-item">
+        <span class="legend-dot active"></span>
+        Projets en cours
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot planned"></span>
+        Projets planifiés
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot completed"></span>
+        Projets terminés
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+    <div class="testimonials">
+    <div class="section-header">
+      <h2>Témoignages</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <p class="testimonial-text">« Les travaux de stabilisation ont sauvé notre maison. Avant, nous vivions dans la peur à chaque saison des pluies. Aujourd'hui, nous sommes en sécurité. »</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar"></div>
+          <div class="testimonial-info">
+            <h4>Marie Kabuya</h4>
+            <p>Résidente, Quartier Katoyi</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-text">« La formation aux techniques de génie végétal nous a permis de créer notre propre pépinière. Nous vendons des plants aux voisins maintenant. »</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg, #2d5a3d 0%, #1a3d2a 100%);"></div>
+          <div class="testimonial-info">
+            <h4>Jean-Pierre Tshibangu</h4>
+            <p>Comité de veille érosion</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-text">« L'évacuation des eaux dans le quartier industriel a permis à nos camions de circuler toute l'année. C'est un changement majeur pour nos activités. »</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg, #5a4a2d 0%, #3d2f1a 100%);"></div>
+          <div class="testimonial-info">
+            <h4>Pauline Mbuyi</h4>
+            <p>Commerçante, Zone Ind.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════════ -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-logo">PURUK</span>
+      <p class="footer-copy">
+        Projet d'Urgence et de Résilience Urbaine de Kananga<br>
+        © 2025 PURUK — Tous droits réservés. Kananga, RDC.
+      </p>
+    </div>
+    <div class="footer-right">
+      <div class="footer-socials">
+        <a href="#" class="footer-soc" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="#" class="footer-soc" aria-label="Twitter / X">
+          <svg viewBox="0 0 24 24"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg>
+        </a>
+        <a href="#" class="footer-soc" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/></svg>
+        </a>
+        <a href="#" class="footer-soc" aria-label="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+        </a>
+      </div>
+      <div class="footer-legal">
+        <a href="#">Politique de confidentialité</a>
+        <a href="#">Accessibilité</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll state
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function() {
+    nav.classList.toggle('solid', window.scrollY > 40);
+  }, { passive: true });
+</script>
+
+</body>
+</html>
